@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhaka Forever: Mini Meetup</title>
+<style>
+:root{--choc:#1d0f09;--cocoa:#3a1f14;--mar:#6b0f1a;--mar2:#a8313f;--gold:#e9c39b;--cream:#f8ecdf;--line:rgba(255,226,200,.2);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,"Iowan Old Style",serif;color:var(--cream);background:radial-gradient(120% 80% at 15% 0%,var(--cocoa),var(--choc) 65%);min-height:100vh;overflow-x:hidden;font-size:16px}
+button,input{font:inherit}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.5;animation:float 18s ease-in-out infinite;pointer-events:none;z-index:0}
+.o1{width:440px;height:440px;background:var(--mar);top:-140px;left:-100px}
+.o2{width:380px;height:380px;background:#8a4a1f;bottom:-120px;right:-80px;animation-delay:-6s}
+.o3{width:240px;height:240px;background:var(--mar2);top:45%;left:50%;opacity:.3;animation-delay:-11s}
+@keyframes float{50%{transform:translate(40px,-30px) scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes plane{50%{transform:translate(4px,-4px)}}
+@keyframes drop{40%{transform:translateY(-4px) scaleY(1.15)}}
+@keyframes wave{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.glass{background:linear-gradient(135deg,rgba(255,240,228,.15),rgba(255,240,228,.03));backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 60px rgba(0,0,0,.45);border-radius:22px}
+.side{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:10;padding:12px 9px;display:flex;flex-direction:column;gap:10px;border-radius:32px}
+.side button{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:transform .35s var(--ease),background .3s,box-shadow .3s;position:relative}
+.side button[hidden]{display:none}
+.side svg{width:22px;height:22px;stroke:var(--cream);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side button:hover{background:rgba(255,226,200,.12);transform:translateX(6px) scale(1.06);box-shadow:0 0 22px rgba(233,195,155,.3)}
+.side button.on{background:linear-gradient(135deg,var(--mar2),var(--mar));box-shadow:0 0 26px rgba(168,49,63,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.side button::after{content:attr(data-label);position:absolute;left:66px;background:rgba(29,15,9,.9);padding:5px 10px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transform:translateX(-6px);transition:.25s var(--ease);white-space:nowrap}
+.side button:hover::after{opacity:1;transform:none}
+.side button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fx-spin:hover svg{animation:spin .8s linear}
+.fx-plane:hover svg{animation:plane .6s ease}
+.fx-drop:hover svg{animation:drop .7s ease}
+.fx-glow:hover svg{filter:drop-shadow(0 0 6px var(--gold))}
+main{margin-left:96px;padding:44px 28px 60px;max-width:700px;position:relative;z-index:1}
+.view{display:none}.view.on{display:block;animation:rise .45s var(--ease)}
+h1{font-size:2.3rem;font-weight:400;letter-spacing:-.01em;margin-bottom:6px}
+h1 em{color:var(--gold)}
+.sub{color:rgba(248,236,223,.62);margin-bottom:28px;font-size:.95rem;font-family:system-ui,sans-serif}
+.card{padding:24px;margin-bottom:18px;transition:transform .4s var(--ease),box-shadow .4s}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(233,195,155,.22)}
+label{display:block;font-family:system-ui,sans-serif;font-size:.84rem;color:var(--gold);margin:14px 0 6px}
+input[type=text],input[type=password]{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(29,15,9,.55);color:var(--cream);font-size:15px;outline:none;transition:border-color .25s,box-shadow .25s;font-family:system-ui,sans-serif}
+input:focus{border-color:var(--mar2);box-shadow:0 0 0 4px rgba(168,49,63,.25)}
+input[type=file]{color:var(--cream);font:13px system-ui,sans-serif;max-width:100%}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;padding:13px 20px;border-radius:14px;background:linear-gradient(135deg,var(--mar2),var(--mar));font:600 15px system-ui,sans-serif;margin-top:20px;width:100%;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 10px 30px rgba(107,15,26,.5)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(168,49,63,.6)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;width:auto;display:inline-block;padding:9px 16px;margin:14px 0 0}
+.tabs{display:flex;gap:6px;margin-bottom:4px;font-family:system-ui,sans-serif}
+.tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px;border-radius:12px;color:rgba(248,236,223,.7);transition:background .3s,color .3s}
+.tabs button.on{background:rgba(255,226,200,.13);color:var(--cream)}
+.err{color:#ffb8bf;font:.88rem system-ui,sans-serif;margin-top:12px;min-height:1.2em}
+.hint{font:.82rem system-ui,sans-serif;color:rgba(248,236,223,.55);margin-top:10px}
+.member{padding:22px}
+.member h3{font-size:1.4rem;font-weight:400;margin-bottom:14px}
+.row{margin-bottom:14px}
+.row small{display:block;font:.74rem system-ui,sans-serif;color:rgba(248,236,223,.55);margin-bottom:8px}
+.pic{width:124px;height:124px;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .45s var(--ease)}
+.pic:hover{transform:scale(1.05) rotate(-1deg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.stats .card{margin:0}
+.stats p{font:.82rem system-ui,sans-serif;color:rgba(248,236,223,.6)}
+.stats h2{font-size:2rem;font-weight:400;margin-top:6px;color:var(--gold)}
+.roster{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-family:system-ui,sans-serif}
+.roster button{all:unset;cursor:pointer;color:#ffb8bf;font-size:.85rem;padding:6px 10px;border-radius:10px;transition:background .25s}
+.roster button:hover{background:rgba(168,49,63,.25)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);padding:12px 20px;border-radius:14px;z-index:50;transition:transform .45s var(--ease);font:.92rem system-ui,sans-serif;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:600px){main{margin-left:78px;padding:28px 16px 60px}.side button{width:46px;height:46px}h1{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<nav class="side glass" aria-label="Main navigation">
+  <button class="fx-glow on" data-view="home" data-label="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
+  <button class="fx-drop" data-view="account" data-label="Account / Login" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  <button class="fx-spin" data-view="settings" data-label="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+  <button class="fx-plane" data-view="owner" data-label="Owner Dashboard" aria-label="Owner Dashboard" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></button>
+</nav>
+
+<main>
+  <section class="view on" id="view-home">
+    <h1>Dhaka <em>Forever</em></h1>
+    <p class="sub">Mini meetup members, updated live</p>
+    <div id="feed"></div>
+  </section>
+
+  <section class="view" id="view-account">
+    <h1>Account</h1>
+    <p class="sub">Sign in, or register to join the meetup</p>
+    <div id="authWrap" class="card glass">
+      <div class="tabs">
+        <button class="on" data-tab="signin">Sign in</button>
+        <button data-tab="register">Register</button>
+        <button data-tab="owner">Owner</button>
+      </div>
+      <div id="p-signin">
+        <label for="siName">Name</label><input type="text" id="siName" maxlength="30" autocomplete="off">
+        <label for="siPin">Member PIN</label><input type="password" id="siPin" inputmode="numeric" maxlength="6">
+        <button class="btn" id="siBtn">Sign in</button>
+      </div>
+      <div id="p-register" hidden>
+        <label for="rgName">Name</label><input type="text" id="rgName" maxlength="30" autocomplete="off">
+        <label for="rgPin">Member PIN (4 to 6 digits)</label><input type="password" id="rgPin" inputmode="numeric" maxlength="6">
+        <label for="rgAvatar">Profile Picture</label><input type="file" id="rgAvatar" accept="image/*">
+        <label for="rgTiktok">TikTok Account Picture</label><input type="file" id="rgTiktok" accept="image/*">
+        <button class="btn" id="rgBtn">Create member account</button>
+      </div>
+      <div id="p-owner" hidden>
+        <label for="ownName">Owner name</label><input type="text" id="ownName" maxlength="30" autocomplete="off">
+        <label for="ownPin">Owner PIN</label><input type="password" id="ownPin" inputmode="numeric" maxlength="8">
+        <button class="btn" id="ownBtn">Unlock owner dashboard</button>
+        <p class="hint" id="ownHint">Only the owner account can use this panel.</p>
+      </div>
+      <div class="err" id="authErr"></div>
+    </div>
+    <div id="meCard" class="card glass" hidden>
+      <p id="meText"></p>
+      <button class="btn ghost" id="outBtn">Sign out</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-settings">
+    <h1>Settings</h1>
+    <p class="sub">Update how you appear on the feed</p>
+    <div id="setWrap" class="card glass">
+      <p class="hint" id="setNeed">Sign in to edit your profile.</p>
+      <div id="setForm" hidden>
+        <label for="setName">Name</label><input type="text" id="setName" maxlength="30" autocomplete="off">
+        <label for="setAvatar">Profile Picture</label><input type="file" id="setAvatar" accept="image/*">
+        <label for="setTiktok">TikTok Account Picture</label><input type="file" id="setTiktok" accept="image/*">
+        <button class="btn" id="setBtn">Save changes</button>
+        <div class="err" id="setErr"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-owner">
+    <h1>Owner <em>Dashboard</em></h1>
+    <p class="sub">Restricted to Eran</p>
+    <div class="stats" id="stats"></div>
+    <div class="card glass" id="roster"></div>
+  </section>
+</main>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== CONFIG: edit before deploying ===== */
+const CONFIG = {
+  provider: 'local',          // 'local' (preview) or 'supabase' (live sync across devices)
+  supabaseUrl: '',            // e.g. 'https://YOUR-PROJECT.supabase.co'
+  supabaseKey: '',            // Supabase anon (public) key
+  table: 'kv',                // table with columns: key text primary key, value jsonb
+  key: 'dhaka-forever',       // row key holding the whole meetup dataset
+  ownerPinHash: ''            // SHA-256 hex of the owner PIN (see README notes). Required for supabase.
+};
+/* ======================================== */
+
+const RESERVED = 'eran';
+const $ = id => document.getElementById(id);
+let db = { members: [], updated: 0 };
+let session = JSON.parse(localStorage.getItem('df-session') || 'null');
+let ownerSession = session?.role === 'owner';
+
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const isReserved = n => n.trim().toLowerCase() === RESERVED;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const me = () => session?.role === 'member' ? db.members.find(m => m.id === session.id) : null;
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); };
+
+/* ----- Storage adapter: swap provider in CONFIG, same API everywhere ----- */
+const H = () => ({ apikey: CONFIG.supabaseKey, Authorization: 'Bearer ' + CONFIG.supabaseKey });
+const Store = {
+  async load() {
+    if (CONFIG.provider === 'supabase') {
+      const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/${CONFIG.table}?key=eq.${CONFIG.key}&select=value`, { headers: H() });
+      if (!r.ok) throw new Error('read failed');
+      const rows = await r.json();
+      return rows[0]?.value || { members: [], updated: 0 };
+    }
+    return JSON.parse(localStorage.getItem('df-data') || 'null') || { members: [], updated: 0 };
+  },
+  async save(data) {
+    localStorage.setItem('df-data', JSON.stringify(data)); // offline cache, always written
+    if (CONFIG.provider === 'supabase') {
+      const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/${CONFIG.table}`, {
+        method: 'POST',
+        headers: { ...H(), 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' },
+        body: JSON.stringify({ key: CONFIG.key, value: data })
+      });
+      if (!r.ok) throw new Error('save failed');
+    }
+  }
+};
+
+async function sync() {
+  try {
+    const remote = await Store.load();
+    if ((remote.updated || 0) > db.updated) { db = remote; renderAll(); }
+  } catch { /* stay on cached data */ }
+}
+async function commit() {
+  db.updated = Date.now();
+  try { await Store.save(db); }
+  catch { toast('Saved on this device only. Cloud sync failed.'); }
+  renderAll();
+}
+
+/* ----- Images: square 256px JPEG data URLs ----- */
+function compress(file) {
+  return new Promise((res, rej) => {
+    const rd = new FileReader();
+    rd.onerror = rej;
+    rd.onload = () => {
+      const img = new Image();
+      img.onerror = rej;
+      img.onload = () => {
+        const S = 256, k = Math.min(img.width, img.height), c = document.createElement('canvas');
+        c.width = c.height = S;
+        c.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, S, S);
+        res(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+/* ----- Validation ----- */
+function validateName(name, exceptId = null) {
+  if (!name) return 'Enter a name.';
+  if (isReserved(name)) return '"Eran" is reserved for the owner account.';
+  if (db.members.some(m => m.id !== exceptId && m.name.toLowerCase() === name.toLowerCase())) return 'That name is already taken.';
+  return '';
+}
+
+/* ----- Auth actions ----- */
+const setErr = (msg, id = 'authErr') => { $(id).textContent = msg; return false; };
+
+async function register() {
+  const name = $('rgName').value.trim(), pin = $('rgPin').value.trim();
+  const av = $('rgAvatar').files[0], tk = $('rgTiktok').files[0];
+  const err = validateName(name) || (/^\d{4,6}$/.test(pin) ? '' : 'PIN must be 4 to 6 digits.') ||
+    (av ? '' : 'Add a profile picture.') || (tk ? '' : 'Add a TikTok picture.');
+  if (err) return setErr(err);
+  setErr('Creating your account...');
+  try {
+    const member = { id: uid(), name, pin: await sha(pin), avatar: await compress(av), tiktok: await compress(tk), created: Date.now() };
+    db.members.push(member);
+    session = { role: 'member', id: member.id };
+    persist();
+    await commit();
+    toast(`Welcome, ${name}!`);
+    showView('home');
+  } catch { setErr('Could not read those images. Try JPG or PNG.'); }
+}
+
+async function signin() {
+  const name = $('siName').value.trim(), pin = $('siPin').value.trim();
+  if (isReserved(name)) return setErr('"Eran" signs in through the Owner tab.');
+  const m = db.members.find(x => x.name.toLowerCase() === name.toLowerCase());
+  if (!m || m.pin !== await sha(pin)) return setErr('Name or PIN not recognized.');
+  session = { role: 'member', id: m.id };
+  persist();
+  setErr('');
+  toast(`Signed in as ${m.name}`);
+  showView('home');
+}
+
+async function ownerUnlock() {
+  const name = $('ownName').value.trim(), pin = $('ownPin').value.trim();
+  if (!isReserved(name)) return setErr('Owner access is only for "Eran".', 'authErr');
+  const stored = CONFIG.ownerPinHash || localStorage.getItem('df-owner-hash');
+  if (!stored && CONFIG.provider === 'supabase') return setErr('Owner PIN not set by the site owner yet.');
+  const h = await sha(pin);
+  if (!stored) {
+    if (!/^\d{4,8}$/.test(pin)) return setErr('Choose a 4 to 8 digit owner PIN.');
+    localStorage.setItem('df-owner-hash', h); // preview only; set CONFIG.ownerPinHash before deploying
+    toast('Owner PIN created on this device.');
+  } else if (h !== stored) return setErr('Wrong owner PIN.');
+  session = { role: 'owner' };
+  ownerSession = true;
+  persist();
+  setErr('');
+  showView('owner');
+  refreshAccount();
+}
+
+function signOut() {
+  session = null; ownerSession = false; persist();
+  toast('Signed out'); refreshAccount(); renderAll();
+}
+const persist = () => localStorage.setItem('df-session', JSON.stringify(session));
+
+/* ----- Settings ----- */
+async function saveSettings() {
+  const m = me();
+  if (!m) return;
+  const name = $('setName').value.trim();
+  const err = validateName(name, m.id);
+  if (err) return setErr(err, 'setErr');
+  setErr('', 'setErr');
+  m.name = name;
+  try {
+    const av = $('setAvatar').files[0], tk = $('setTiktok').files[0];
+    if (av) m.avatar = await compress(av);
+    if (tk) m.tiktok = await compress(tk);
+  } catch { return setErr('Could not read those images.', 'setErr'); }
+  await commit();
+  toast('Settings saved');
+}
+
+/* ----- Rendering ----- */
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  Object.assign(n, props);
+  kids.forEach(k => n.append(k));
+  return n;
+}
+
+function renderFeed() {
+  const feed = $('feed');
+  feed.replaceChildren();
+  if (!db.members.length) {
+    feed.append(el('p', { className: 'sub', textContent: 'No members yet. Register from Account to be the first.' }));
+    return;
+  }
+  [...db.members].sort((a, b) => a.created - b.created).forEach(m => {
+    feed.append(el('article', { className: 'member card glass' },
+      el('h3', { textContent: m.name }),
+      el('div', { className: 'row' }, el('small', { textContent: 'Profile Picture' }), el('img', { className: 'pic', src: m.avatar, alt: `${m.name} profile` })),
+      el('div', { className: 'row' }, el('small', { textContent: 'TikTok Account Picture' }), el('img', { className: 'pic', src: m.tiktok, alt: `${m.name} TikTok` }))
+    ));
+  });
+}
+
+function refreshAccount() {
+  const m = me();
+  $('authWrap').hidden = !!(m || ownerSession);
+  $('meCard').hidden = !(m || ownerSession);
+  $('meText').textContent = ownerSession ? 'Signed in as Eran (owner).' : m ? `Signed in as ${m.name}.` : '';
+  $('setNeed').hidden = !!m;
+  $('setForm').hidden = !m;
+  document.querySelector('[data-view="owner"]').hidden = !ownerSession;
+  if (m) $('setName').value = m.name;
+}
+
+function renderOwner() {
+  if (!ownerSession) return;
+  const withBoth = db.members.filter(m => m.avatar && m.tiktok).length;
+  const latest = [...db.members].sort((a, b) => b.created - a.created)[0];
+  $('stats').replaceChildren(
+    el('div', { className: 'card glass' }, el('p', { textContent: 'Members' }), el('h2', { textContent: db.members.length })),
+    el('div', { className: 'card glass' }, el('p', { textContent: 'Complete profiles' }), el('h2', { textContent: withBoth })),
+    el('div', { className: 'card glass' }, el('p', { textContent: 'Latest join' }), el('h2', { style: 'font-size:1.2rem', textContent: latest ? latest.name : '—' }))
+  );
+  const roster = $('roster');
+  roster.replaceChildren(el('p', { className: 'hint', style: 'margin:0 0 6px', textContent: 'Members (remove only with care)' }));
+  db.members.forEach(m => roster.append(el('div', { className: 'roster' },
+    el('span', { textContent: m.name }),
+    el('button', { textContent: 'Remove', onclick: async () => {
+      if (!confirm(`Remove ${m.name}?`)) return;
+      db.members = db.members.filter(x => x.id !== m.id);
+      if (session?.id === m.id) signOut();
+      await commit(); toast(`${m.name} removed`);
+    } })
+  )));
+}
+
+function renderAll() { renderFeed(); refreshAccount(); renderOwner(); }
+
+/* ----- Navigation and tabs ----- */
+function showView(v) {
+  if (v === 'owner' && !ownerSession) { toast('Owner dashboard is locked'); v = 'account'; }
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'view-' + v));
+  document.querySelectorAll('.side button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  if (v === 'settings') refreshAccount();
+  if (v === 'owner') renderOwner();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.side button').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['signin', 'register', 'owner'].forEach(t => $('p-' + t).hidden = t !== b.dataset.tab);
+  setErr('');
+}));
+
+$('siBtn').onclick = signin;
+$('rgBtn').onclick = register;
+$('ownBtn').onclick = ownerUnlock;
+$('outBtn').onclick = signOut;
+$('setBtn').onclick = saveSettings;
+$('siPin').addEventListener('keydown', e => e.key === 'Enter' && signin());
+
+/* ----- Boot: cached data first, then cloud, then poll ----- */
+(async function init() {
+  const cached = localStorage.getItem('df-data');
+  if (cached) db = JSON.parse(cached);
+  try { db = await Store.load(); }
+  catch { toast('Offline preview: using data on this device'); }
+  renderAll();
+  setInterval(sync, 8000);
+  window.addEventListener('storage', e => { if (e.key === 'df-data' && e.newValue) { db = JSON.parse(e.newValue); renderAll(); } });
+})();
+</script>
+</body>
+</html>
